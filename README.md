@@ -73,6 +73,20 @@
 | 4.8 | 信号的线性无关与 Casorati 矩阵 C(k)、n 阶线性差分方程（齐次 / 非齐次）、辅助方程法、化为一阶方程组 **x**ₖ₊₁ = A**x**ₖ | Casorati 在某个 k 处可逆 ⟹ 信号无关（单向判别：处处奇异推不出相关）；定理 19：aₙ ≠ 0 时初值问题唯一可解（递推可向前亦可向后）；定理 20：n 阶齐次方程的解空间是 n 维的，辅助方程互异根给出无关解 {r₁ᵏ}, …, {rₙᵏ}（基本解集）；非齐次通解 = 特解 + 齐次通解 |
 
 
+### 第 5 章　特征值与特征向量
+
+| 节 | 核心内容 | 关键结论 / 定理 |
+|:---:|---|---|
+| 5.1 | 特征向量与特征值、特征空间$\operatorname{Eig}_A(\lambda)=\operatorname{Nul}(A-\lambda I)$、三角矩阵、特征向量基与差分方程 | $A\mathbf x=\lambda\mathbf x$ 中特征向量必须非零；$0$ 是特征值 $\Longleftrightarrow A$ 不可逆；互异特征值对应的特征向量线性无关；注意：行化简不能用来求特征值；有特征向量基时 $\mathbf x_k=c_1\lambda_1^k\mathbf v_1+\cdots+c_n\lambda_n^k\mathbf v_n$ |
+| 5.2 | 特征方程、特征多项式、代数重数、相似矩阵、定理 3 的行列式性质、可逆矩阵定理续篇 | $\det(A-\lambda I)=0$；相似矩阵有相同的特征多项式和特征值；注意：相同特征值不保证相似，行等价也不等于相似 |
+| 5.3 | 对角化、特征向量基、矩阵幂、几何重数与代数重数 | $A=PDP^{-1}$ 时 $A^k=PD^kP^{-1}$；定理 5：$A$ 可对角化 $\Longleftrightarrow$ 有 $n$ 个线性无关的特征向量；定理 6：$n$ 个互异特征值保证可对角化；定理 7：每个特征空间的维数不超过其代数重数，各特征空间维数之和为 $n$ 时构成特征向量基 |
+| 5.4 | 抽象线性变换的特征值与特征向量、相对基的矩阵$[T]_{\mathcal B}$、坐标表示、相似矩阵与同一线性变换、迹 | $[T(\mathbf x)]_{\mathcal B}=[T]_{\mathcal B}[\mathbf x]_{\mathcal B}$；$A=PDP^{-1}$ 时，$P$ 的列构成使 $D$ 成为该线性变换 $\mathcal B$-矩阵的基；相似矩阵表示同一线性变换在不同基下的矩阵，且迹相同 |
+| 5.5 | 复特征值、共轭特征值与特征向量、旋转–缩放、不变平面 | 实矩阵的非实特征值成共轭对出现；定理 9：实 $2\times2$ 矩阵可写成 $A=PCP^{-1}$，其中 $C=\begin{bmatrix}a&-b\\b&a\end{bmatrix}$；高维情形对应不变平面上的旋转与缩放 |
+| 5.6 | 离散动力系统、特征向量分解、换变量、长期行为 | $\mathbf x_{k+1}=A\mathbf x_k$；令 $\mathbf y_k=P^{-1}\mathbf x_k$ 可把系统解耦为 $\mathbf y_{k+1}=D\mathbf y_k$；所有 $\lvert\lambda_i\rvert<1$ 时为吸引子，所有 $\lvert\lambda_i\rvert>1$ 时为排斥子，模小于 $1$ 与大于 $1$ 的情形并存时为鞍点；主导特征值决定最终增长率与主导方向 |
+| 5.7 | 一阶常系数线性微分方程组 $\mathbf x'(t)=A\mathbf x(t)$、解空间、基本解集、特征函数 | 解空间是向量空间，$n$ 个线性无关解构成基本解集；$A\mathbf v=\lambda\mathbf v$ 给出解 $\mathbf x(t)=\mathbf v e^{\lambda t}$；实特征值的符号决定增长或衰减，复特征值的实部控制螺旋向内或向外；连续系统看 $\operatorname{Re}\lambda$，离散系统看 $\lvert\lambda\rvert$ |
+| 5.8 | 幂法、反幂法、瑞利商、严格占优特征值 | 幂法用 $A\mathbf x_k=\mu_k\mathbf x_{k+1}$ 估计严格占优特征值，收敛速度主要由 $\lvert\lambda_2/\lambda_1\rvert$ 决定；反幂法估计靠近位移 $\alpha$ 的特征值；$R(\mathbf x)=(\mathbf x^T A\mathbf x)/(\mathbf x^T\mathbf x)$，对实对称矩阵通常收敛更快 |
+| 5.9 | 概率向量、随机矩阵、马尔可夫链、稳态向量、正则随机矩阵 | 定理 10：随机矩阵必有特征值 $1$；稳态向量满足 $P\mathbf q=\mathbf q$；定理 11：正则随机矩阵有唯一稳态向量，且任意初始状态满足 $P^k\mathbf x_0\to\mathbf q$，$P^k$ 的各列趋于同一个稳态向量 |
+
 ## 📊 学习进度
 
 | 章节 | 主题 | 笔记 | 状态 |
@@ -81,7 +95,7 @@
 | 2 | 矩阵代数 *Matrix Algebra* | [chapter2.ipynb](chapter2.ipynb) | ✅ 2026-10-17 |
 | 3 | 行列式 *Determinants* | [chapter3.ipynb](chapter3.ipynb) | ✅ 2026-10-26 |
 | 4 | 向量空间 *Vector Spaces* | [chapter4.ipynb](chapter4.ipynb) | ✅ 2026-11-11 |
-| 5 | 特征值与特征向量 *Eigenvalues and Eigenvectors* | — | ⏳ |
+| 5 | 特征值与特征向量 *Eigenvalues and Eigenvectors* | [chapter5.ipynb](chapter5.ipynb) | ✅ 2026-12-12 |
 | 6 | 正交性与最小二乘 *Orthogonality and Least Squares* | — | ⏳ |
 | 7 | 对称矩阵与二次型 *Symmetric Matrices and Quadratic Forms* | — | ⏳ |
 | 8 | 向量空间的几何 *The Geometry of Vector Spaces* | — | ⏳ |
